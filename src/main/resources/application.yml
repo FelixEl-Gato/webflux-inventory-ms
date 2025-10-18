@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/inventorydb
+    username: inventory
+    password: inventory
+  sql:
+    init:
+      mode: always
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:18080/realms/dev
+
+reservations:
+  ttl-default-seconds: 300  # TTL por defecto si no env�an uno
+  expire-scan-seconds: 10   # cada cu�nto revisar expiraciones
